@@ -238,6 +238,14 @@ footer .pied a { color: #fff; }
 .reglement h2 { font-size: 26px; margin: 24px 0 8px; }
 .reglement p, .reglement li { font-size: 17px; margin-bottom: 8px; }
 .reglement ul { padding-left: 20px; }
+.avertissement {
+  margin: 18px 0 6px;
+  padding: 14px 16px;
+  background: var(--peche);
+  border-left: 6px solid var(--orange);
+  border-radius: 12px;
+  font-size: 17px;
+}
 .reglement .maj { text-align: center; color: var(--brun-doux); font-size: 15px; }
 
 @media (min-width: 600px) {
