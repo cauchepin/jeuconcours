@@ -2,162 +2,165 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Restons en contact</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background: linear-gradient(135deg, #667eea, #764ba2);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .card {
-      background: #fff;
-      padding: 32px 24px;
-      border-radius: 16px;
-      width: 100%;
-      max-width: 400px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-    }
-    h1 { font-size: 24px; margin-bottom: 8px; color: #222; }
-    h2 { font-size: 18px; margin: 16px 0 6px; color: #222; }
-    p { color: #666; margin-bottom: 24px; font-size: 15px; }
-    #legal p { margin-bottom: 10px; font-size: 14px; }
-    input[type="text"], input[type="email"] {
-      width: 100%;
-      padding: 14px;
-      margin-bottom: 14px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-    input:focus { outline: none; border-color: #667eea; }
-    .consent {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 16px;
-      font-size: 13px;
-      color: #555;
-      line-height: 1.4;
-    }
-    .consent input {
-      margin-top: 3px;
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      accent-color: #667eea;
-    }
-    .legal-link { color: #667eea; cursor: pointer; text-decoration: underline; }
-    button {
-      width: 100%;
-      padding: 14px;
-      background: #667eea;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .back { margin-top: 16px; background: #eee; color: #333; }
-    #success { display: none; text-align: center; }
-    #success h1 { color: #2e9e5b; }
-    #error { display: none; color: #c0392b; font-size: 14px; margin-top: 12px; text-align: center; }
-    #legal { display: none; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#D9600B">
+  <meta name="description" content="Jeu concours de la Chocolaterie des Bauges : tente de gagner un cours de chocolat avec Frédéric Pellier-Cuit.">
+  <title>Jeu concours · Crée ton chocolat ! · La Chocolaterie des Bauges</title>
+  <link rel="preload" href="fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="card">
 
-    <form id="form">
-      <h1>Restons en contact 👋</h1>
-      <p>Laissez-moi vos coordonnées et je reviens vers vous rapidement.</p>
+  <header class="bandeau">
+    <div class="marque">Frédéric Pellier-Cuit<strong>La Chocolaterie des Bauges</strong></div>
+    <!-- Montagnes et sapins au trait, comme sur la plaquette -->
+    <svg viewBox="0 0 400 70" aria-hidden="true" fill="none" stroke="#3B2418" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M60 70 L110 22 L124 34 L150 8 L190 52 L204 40 L230 70"/>
+      <path d="M150 8 L146 30 L156 44 M110 22 L114 40"/>
+      <path d="M200 70 L262 14 L278 28 L300 6 L350 58 L362 50 L380 70"/>
+      <path d="M300 6 L294 30 L306 46 M262 14 L268 36"/>
+      <g stroke-width="1.3">
+        <path d="M40 70 V48 M33 60 L40 48 L47 60 M35 66 L40 56 L45 66"/>
+        <path d="M54 70 V52 M48 62 L54 52 L60 62 M50 68 L54 60 L58 68"/>
+        <path d="M188 70 V50 M181 62 L188 50 L195 62 M183 68 L188 58 L193 68"/>
+        <path d="M218 70 V54 M213 63 L218 54 L223 63"/>
+        <path d="M340 70 V46 M332 58 L340 46 L348 58 M334 66 L340 54 L346 66"/>
+        <path d="M356 70 V52 M350 62 L356 52 L362 62 M352 68 L356 60 L360 68"/>
+      </g>
+    </svg>
+  </header>
 
-      <input type="text" name="prenom" placeholder="Prénom" required>
-      <input type="text" name="nom" placeholder="Nom" required>
-      <input type="email" name="email" placeholder="Email" required>
+  <main>
 
-      <label class="consent">
-        <input type="checkbox" name="consentement" value="Oui" required>
-        <span>
-          J'accepte que mes données (nom, prénom, email) soient utilisées par
-          [NOM DE TON ENTREPRISE] pour me recontacter. Je peux retirer mon
-          consentement à tout moment.
-          <span class="legal-link" onclick="showLegal()">En savoir plus</span>
-        </span>
-      </label>
+    <!-- ===== Formulaire ===== -->
+    <section id="ecran-formulaire">
+      <h1>Crée ton <span class="accent">chocolat !</span></h1>
+      <p class="intro">Tente de gagner un cours de chocolat avec notre maître chocolatier, <strong>Frédéric Pellier-Cuit</strong>.</p>
 
-      <button type="submit" id="btn">Envoyer</button>
-      <div id="error">Une erreur est survenue, merci de réessayer.</div>
-    </form>
+      <div class="lot">
+        <p>🍫 Mets les mains dans le chocolat et apprends à réaliser des recettes gourmandes avec les conseils d'un pro !</p>
+        <span class="prix">1 cours de 3 h · valeur 70 €</span>
+        <p class="bonus">+ 3 coffrets du terroir « chocolats aux plantes des Bauges » à gagner</p>
+      </div>
 
-    <div id="success">
-      <h1>Merci ! ✅</h1>
-      <p>Vos informations ont bien été envoyées.</p>
+      <form id="formulaire" novalidate>
+        <h2>À toi de <span class="accent">jouer !</span></h2>
+
+        <div class="champ">
+          <label for="prenom">Prénom</label>
+          <input type="text" id="prenom" name="prenom" autocomplete="given-name" required maxlength="60">
+          <div class="aide-erreur">Indique ton prénom.</div>
+        </div>
+
+        <div class="champ">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" name="nom" autocomplete="family-name" required maxlength="60">
+          <div class="aide-erreur">Indique ton nom.</div>
+        </div>
+
+        <div class="champ">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required maxlength="120">
+          <div class="aide-erreur">Indique une adresse email valide : c'est là qu'on préviendra le gagnant.</div>
+        </div>
+
+        <div class="champ">
+          <label for="telephone">Téléphone <span class="facultatif">(facultatif)</span></label>
+          <input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel" maxlength="20">
+          <div class="aide-erreur">Ce numéro ne semble pas valide.</div>
+        </div>
+
+        <fieldset class="groupe" id="groupe-team">
+          <legend>Team croquant <span class="accent">ou fondant ?</span></legend>
+          <div class="pastilles deux">
+            <label><input type="radio" name="team" value="Croquant" required><span>Croquant</span></label>
+            <label><input type="radio" name="team" value="Fondant"><span>Fondant</span></label>
+          </div>
+          <div class="aide-erreur">Choisis ton camp !</div>
+        </fieldset>
+
+        <fieldset class="groupe" id="groupe-saveur">
+          <legend>Ta saveur <span class="accent">préférée ?</span></legend>
+          <p class="sous-titre">Le plus dur ? Choisir !</p>
+          <div class="pastilles">
+            <label><input type="radio" name="saveur" value="Génépi" required><span>Génépi</span></label>
+            <label><input type="radio" name="saveur" value="Miel de châtaignier"><span>Miel de châtaignier</span></label>
+            <label><input type="radio" name="saveur" value="Thé montagne d'or"><span>Thé montagne d'or</span></label>
+            <label><input type="radio" name="saveur" value="Amande sésame grillé"><span>Amande sésame grillé</span></label>
+            <label><input type="radio" name="saveur" value="Amande maïs grillé"><span>Amande maïs grillé</span></label>
+            <label><input type="radio" name="saveur" value="Amande noix de coco grillée"><span>Amande noix de coco</span></label>
+          </div>
+          <div class="aide-erreur">Choisis une saveur.</div>
+        </fieldset>
+
+        <!-- Champ piège anti-robots : invisible pour les humains -->
+        <div class="piege" aria-hidden="true">
+          <label for="site">Ne pas remplir</label>
+          <input type="text" id="site" name="site" tabindex="-1" autocomplete="off">
+        </div>
+
+        <label class="coche" id="coche-reglement">
+          <input type="checkbox" name="reglement" value="Oui" required>
+          <span>J'ai 18 ans ou plus et j'accepte le <a href="reglement.html">règlement du jeu</a>. <span class="facultatif">(obligatoire)</span></span>
+        </label>
+
+        <label class="coche">
+          <input type="checkbox" name="newsletter" value="Oui">
+          <span>Je souhaite recevoir les actualités et offres gourmandes de la Chocolaterie des Bauges par email. <span class="facultatif">(facultatif, désinscription possible à tout moment)</span></span>
+        </label>
+
+        <button type="submit" class="bouton" id="bouton">Je participe !</button>
+        <div class="message-erreur" id="message-erreur" role="alert"></div>
+
+        <p class="mentions">
+          Jeu gratuit et sans obligation d'achat, une seule participation par personne.
+          Tes données servent uniquement à gérer le jeu (et la newsletter si tu l'as cochée).
+          Elles sont traitées par la Chocolaterie des Bauges et ne sont jamais revendues.
+          Détails et droits RGPD dans le <a href="reglement.html#donnees">règlement</a>.
+        </p>
+      </form>
+    </section>
+
+    <!-- ===== Merci ===== -->
+    <section class="ecran" id="ecran-merci" aria-live="polite">
+      <div class="gros">🍫</div>
+      <h1>Merci <span class="accent" id="merci-prenom">!</span></h1>
+      <p>Ta participation est bien enregistrée. Tirage au sort le <strong class="date-tirage">31 janvier 2027</strong>, le gagnant sera prévenu par email.</p>
+      <p>En attendant, viens goûter nos chocolats !</p>
+      <div class="adresse">
+        La Charniaz, 439 route d'Aix-les-Bains<br>73340 Bellecombe-en-Bauges<br>
+        📞 <a href="tel:+33479548679">04 79 54 86 79</a>
+      </div>
+    </section>
+
+    <!-- ===== Déjà inscrit ===== -->
+    <section class="ecran" id="ecran-deja">
+      <div class="gros">😉</div>
+      <h1>Déjà <span class="accent">inscrit !</span></h1>
+      <p>Une participation existe déjà avec cette adresse email. Une seule participation par personne, mais ta chance est bien enregistrée !</p>
+      <p>Tirage au sort le <strong class="date-tirage">31 janvier 2027</strong>.</p>
+    </section>
+
+    <!-- ===== Jeu terminé ===== -->
+    <section class="ecran" id="ecran-termine">
+      <div class="gros">⏰</div>
+      <h1>Le jeu est <span class="accent">terminé</span></h1>
+      <p>Merci pour ton intérêt ! Les participations sont closes. Mais les cours de chocolat, eux, continuent : appelle-nous au <a href="tel:+33479548679">04 79 54 86 79</a>.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <svg viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#C9C9C9" d="M0 52 L40 34 L70 46 L120 18 L160 40 L210 24 L250 44 L300 16 L340 36 L400 26 V90 H0 Z"/>
+      <path fill="#D9600B" d="M0 70 L50 50 L80 60 L130 32 L170 56 L215 40 L240 52 L290 22 L330 50 L370 38 L400 48 V90 H0 Z"/>
+      <path fill="#fff" d="M130 32 L118 40 L126 39 L132 44 L138 37 L146 41 Z M290 22 L276 32 L286 31 L292 37 L298 30 L308 34 Z M215 40 L206 46 L214 45 L220 48 Z"/>
+    </svg>
+    <div class="pied">
+      La Chocolaterie des Bauges · Artisanal, local, gourmand · <a href="reglement.html">Règlement du jeu</a>
     </div>
+  </footer>
 
-    <div id="legal">
-      <h1>Protection des données</h1>
-      <h2>Responsable du traitement</h2>
-      <p>[NOM DE TON ENTREPRISE], [Adresse postale], [ton@email.fr]</p>
-      <h2>Données collectées</h2>
-      <p>Nom, prénom et adresse email.</p>
-      <h2>Finalité</h2>
-      <p>Vous recontacter suite à votre demande.</p>
-      <h2>Base légale</h2>
-      <p>Votre consentement (art. 6.1.a du RGPD).</p>
-      <h2>Durée de conservation</h2>
-      <p>3 ans maximum à compter du dernier contact.</p>
-      <h2>Vos droits</h2>
-      <p>Vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition. Pour l'exercer, écrivez à [ton@email.fr]. Vous pouvez aussi introduire une réclamation auprès de la CNIL (cnil.fr).</p>
-      <button type="button" class="back" onclick="hideLegal()">← Retour</button>
-    </div>
-
-  </div>
-
-  <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZlXNzznmefTUQknCzcMdFPV7I-Cdfm5CNkW-Ox8tgBfieRwag15rYiQcrQfRfJrxk/exec";
-
-    const form = document.getElementById('form');
-    const btn = document.getElementById('btn');
-    const errorBox = document.getElementById('error');
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      errorBox.style.display = 'none';
-      btn.disabled = true;
-      btn.textContent = 'Envoi...';
-
-      try {
-        await fetch(SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(new FormData(form)).toString()
-        });
-        form.style.display = 'none';
-        document.getElementById('success').style.display = 'block';
-      } catch (err) {
-        errorBox.style.display = 'block';
-        btn.disabled = false;
-        btn.textContent = 'Envoyer';
-      }
-    });
-
-    function showLegal() {
-      form.style.display = 'none';
-      document.getElementById('legal').style.display = 'block';
-    }
-    function hideLegal() {
-      document.getElementById('legal').style.display = 'none';
-      form.style.display = 'block';
-    }
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
