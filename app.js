@@ -1,7 +1,7 @@
 // ====== Réglages du jeu ======
 // URL du script Google Apps Script qui enregistre les participations dans le Google Sheet
 // (voir apps-script/Code.gs et le README).
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZlXNzznmefTUQknCzcMdFPV7I-Cdfm5CNkW-Ox8tgBfieRwag15rYiQcrQfRfJrxk/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAo5FP3vZUDiQjEasDorlvv1_vITYyaujwYKuyQMAAzztOCOxNi2dRPH3kgstRnWEW/exec";
 // Fin des participations (heure de Paris). À garder identique au règlement et à Code.gs.
 const CLOTURE = new Date("2027-01-30T23:59:59+01:00");
 
